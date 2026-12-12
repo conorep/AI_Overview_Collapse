@@ -50,18 +50,11 @@ let hasFoundSearch = false;
   }
 })();
 
-//NOTE: this is imperfect. Google's ideal layout makes this textbox appear a bit larger than info above it.
 function fixAskAnythingMargins(OVElement) {
   setTimeout(() => {
-    let displayContentsDiv = OVElement.querySelector('div[style="display: contents;"]');
-    if(displayContentsDiv) {
-      let grandParentDiv = displayContentsDiv.parentElement?.parentElement;
-      grandParentDiv.style.marginLeft = '5px';
-      grandParentDiv.style.marginRight = '5px';
-      hasFoundSearch = true;
-    } else {
+    let askAnythingTextArea = OVElement.querySelector('textarea[placeholder="Ask anything"]');
+    if(!askAnythingTextArea)
       showMoreAskAnythingHandler(OVElement);
-    }
   }, 500);
 }
 
@@ -82,10 +75,13 @@ function showAndHideAIOverview(collapseButton, overviewElement) {
     this.classList.toggle('active');
     let content = this.nextElementSibling;
 
-    if(content.style.maxHeight)
+    if(content.style.maxHeight) {
+      content.style.overflow = '';
       content.style.maxHeight = '';
-    else
+    } else {
       content.style.maxHeight = '100%';
+      content.style.overflow = 'visible';
+    }
 
     if(!hasFoundSearch)
       fixAskAnythingMargins(overviewElement);
